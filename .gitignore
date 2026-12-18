@@ -18,3 +18,10 @@ __pycache__/
 *.jsonl
 .env
 .env.*
+
+# Local .NET build outputs
+/dataset_synthesis/bin/
+/dataset_synthesis/obj/
+*.dll
+*.pdb
+*.exe

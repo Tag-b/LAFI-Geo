@@ -1,6 +1,6 @@
 # LAFI-Geo
 
-LAFI-Geo is a multimodal geometry parser that converts solid-geometry images into structured geometric descriptions. It combines language LoRA, Local Spatial Convolution (LSConv) and DeepStack Fine-Grained Injection (DS-FGI) on Qwen3.5-2B. This repository contains the training, inference, ablation, baseline and downstream solving code used for the study.
+LAFI-Geo is a multimodal geometry parser that converts solid-geometry images into structured geometric descriptions. It combines language LoRA, Local Spatial Convolution (LSConv) and DeepStack Fine-Grained Injection (DS-FGI) on Qwen3.5-2B. This repository contains the SolidGeoCDL synthetic-data generator, training, inference, ablation, baseline and downstream solving code used for the study.
 
 ## Dataset and model
 
@@ -38,6 +38,31 @@ hf download Qwen/Qwen3.5-2B --revision 15852e8c16360a2fea060d615a32b45270f8a8fc 
 ```
 
 The downloaded dataset root is `data/SolidGeoCDL`. The adapter architecture is installed by the inference code before loading the PEFT parameters.
+
+## SolidGeoCDL dataset synthesis
+
+The original C# templates, geometric construction, diagram rendering and CDL export code are in [dataset_synthesis/](dataset_synthesis/). The generator covers all 133 templates, balances the templates across splits, samples physical parameters and produces images, three-field CDL annotations, manifests and parser JSONL exports. The common CDL validator checks generated annotations and split integrity.
+
+Dataset synthesis requires Windows and the .NET 9 SDK because the original renderer uses System.Drawing (GDI+). It can run independently of CUDA training. In a Python environment with Pillow and tqdm, verify all templates with a small synthesis run.
+
+```powershell
+python -m pip install Pillow==10.4.0 tqdm==4.67.1
+python lafi_geo/synthesize.py --smoke --output data/SolidGeoCDL-preview
+```
+
+Generate a fresh balanced dataset using the default seed 42 (5,000 training, 500 validation and 500 test images).
+
+```powershell
+python lafi_geo/synthesize.py --output data/SolidGeoCDL-generated
+```
+
+To re-render the published dataset, use its original fixed split and per-sample seeds from the downloaded ModelScope release.
+
+```powershell
+python lafi_geo/synthesize.py --replay-from data/SolidGeoCDL --output data/SolidGeoCDL-replayed
+```
+
+Replay verifies the geometry and CDL annotations against the released records and reports any image hash or RGB pixel differences. Exact raster bytes can depend on the Windows renderer and installed fonts. The ModelScope archive is the fixed benchmark used for the main experiments. Each synthesis command requires a new or empty output directory and preserves existing releases.
 
 ## Geometry parsing
 
@@ -122,7 +147,8 @@ Use `--dataset solidgeo` and the corresponding source directory for SolidGeo. Th
 
 ## Repository layout
 
-- `lafi_geo/` — model modules, training, baseline benchmarking and prediction entry points.
+- `dataset_synthesis/` — C# geometry templates, rendering and structured annotation export.
+- `lafi_geo/` — synthesis launcher, model modules, training, baseline benchmarking and prediction entry points.
 - `lafi_geo/evaluation/` — shared geometry parsing and downstream scoring implementations, including the CDL grammar.
 - `configs/` — experiment settings and fixed data identities.
 - `prompts/` — task instructions used in the experiments.
