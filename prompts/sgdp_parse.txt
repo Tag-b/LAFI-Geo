@@ -1,0 +1,12 @@
+Parse the supplied solid geometry image into the GDP native formal description.
+Return exactly one compact JSON object with these six keys:
+{"structure":[],"points":[],"lines":[],"planes":[],"circles":[],"semantics":[]}
+Every value is an array of strings. Return [] for a field with no supported item.
+structure: name the visible solid, e.g. "Pyramid P-ABC", "Prism ABC-DEF", or "Cube ABCD-EFGH".
+points: list visible point identifiers individually, preserving case, primes and printed subscripts; write numeric subscripts using the form A_{1}.
+lines: list each visible line with its collinear points, e.g. "line A O B". Keep the order along the line.
+planes: list each represented face or plane and its incident labelled points, e.g. "plane P A B".
+circles: use the GDP form, e.g. "\\odot O lieson A B C".
+semantics: record explicitly marked geometric relations and values, e.g. "AB = 5" or "AB \\perp CD on E". Escape backslashes correctly in JSON.
+Extract supported information from the image. Do not solve, calculate missing values, or invent labels, relations or conditions.
+Use each condition once. Return JSON only, without Markdown, explanations, metadata or extra keys.

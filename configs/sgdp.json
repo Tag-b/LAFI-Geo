@@ -1,0 +1,90 @@
+{
+  "model_id": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "dataset": "data/SGDP",
+  "dataset_hashes": {
+    "prepared/train.jsonl": "cca384595513df39dbd68e6580b59d005732653b3378449fc92fda0aed904d41",
+    "prepared/validation.jsonl": "3787024df3dae0d164f241130b0f65d0f891d150c3649920bda78747da205547",
+    "prepared/test_inputs.jsonl": "42a1350a47723e0729ecb2ebc37b5c1ccdfe6aa77d63baccbd9bd75e4173722b"
+  },
+  "expected_versions": {
+    "torch": "2.8.0+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.20.0",
+    "accelerate": "1.15.0",
+    "safetensors": "0.8.0"
+  },
+  "minimum_free_gib": 18,
+  "seed": 42,
+  "train_count": 7052,
+  "validation_count": 501,
+  "bottleneck": 128,
+  "epochs": 3,
+  "batch_size": 4,
+  "gradient_accumulation": 1,
+  "gradient_checkpointing": true,
+  "dataloader_workers": 2,
+  "prefetch_factor": 2,
+  "inference_batch_size": 8,
+  "length_grouping": true,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.03,
+  "max_grad_norm": 1.0,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "in_proj_qkv",
+    "in_proj_z",
+    "in_proj_b",
+    "in_proj_a",
+    "out_proj"
+  ],
+  "min_pixels": 50176,
+  "max_pixels": 401408,
+  "model_max_length": 6144,
+  "max_new_tokens": 2048,
+  "loss_chunk_tokens": 64,
+  "checkpoint_selection": "highest_validation_union_f1_then_exact_then_earliest_epoch",
+  "sample_seed": 42,
+  "adapter_architecture": "lafi_geo",
+  "branches": [
+    "0",
+    "A",
+    "B",
+    "AB"
+  ],
+  "starting_weights": "official_pretrained_not_synthetic_sft",
+  "test_enabled": true,
+  "test_count": 896,
+  "test_references_sha256": "840d76df6af4d68daa3222ecc05ee44855abdf7ea3db4cadb4160cb3b5e912b7",
+  "ds_fgi_bottleneck": 64,
+  "maximum_idle_memory_mib": 32,
+  "test_scope": "all_896_official_solid_test_images",
+  "ds_fgi_levels": [
+    8,
+    16
+  ],
+  "ds_fgi_max_gate": 0.5,
+  "gpu_pool": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_count": 4,
+  "ds_fgi_inject_layers": [
+    2,
+    4
+  ],
+  "dataset_name": "SGDP",
+  "lsconv_large_kernel": 7,
+  "lsconv_small_kernel": 3,
+  "ds_fgi_packing": "lossless_2x2",
+  "identity_sha256": "7e4efa4281dbf47ab6f9455dd5fb555dafc7926d6cbe162794c4bad1db57ef27"
+}

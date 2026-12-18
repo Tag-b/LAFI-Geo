@@ -1,0 +1,149 @@
+{
+  "demonstrations": [
+    "hv20_train_02622",
+    "hv20_train_04378",
+    "hv20_train_02958"
+  ],
+  "models": {
+    "qwen3.8-27b": {
+      "backend": "chat_completions",
+      "model": "qwen3.8-27b",
+      "shots": 3,
+      "max_tokens": 8192,
+      "request_options": {
+        "enable_thinking": true,
+        "reasoning_effort": "low"
+      },
+      "stream": true
+    },
+    "qwen3.8-flash": {
+      "backend": "chat_completions",
+      "model": "qwen3.8-flash",
+      "shots": 3,
+      "max_tokens": 8192,
+      "request_options": {
+        "enable_thinking": true,
+        "preserve_thinking": false,
+        "reasoning_effort": "low"
+      },
+      "stream": true
+    },
+    "deepseek-v4.1-flash": {
+      "backend": "chat_completions",
+      "model": "deepseek-v4.1-flash",
+      "shots": 3,
+      "max_tokens": 8192,
+      "request_options": {
+        "reasoning_effort": "low",
+        "temperature": 0.0
+      }
+    },
+    "doubao-seed-2.1-pro": {
+      "backend": "chat_completions",
+      "model": "doubao-seed-2.1-pro",
+      "shots": 3,
+      "max_tokens": 8192,
+      "request_options": {
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high",
+        "temperature": 0.0
+      }
+    },
+    "google/gemma-4-E4B-it": {
+      "backend": "local",
+      "model": "google/gemma-4-E4B-it",
+      "revision": "ee0ef6023621cff504d758262d4e04895a5af4a2",
+      "shots": 3,
+      "max_tokens": 8192,
+      "seed": 2026102503,
+      "image_processing": {
+        "processor": "Gemma4Processor",
+        "image_processor_backend": "torchvision",
+        "max_soft_tokens": 280,
+        "patch_size": 16,
+        "pooling_kernel_size": 3,
+        "resize": "official_native_aspect_ratio_and_patch_alignment",
+        "all_original_images": true,
+        "cross_model_pixel_budget_identical": false
+      }
+    },
+    "glm-5.3-flash": {
+      "backend": "chat_completions",
+      "model": "glm-5.3-flash",
+      "shots": 3,
+      "max_tokens": 8192,
+      "request_options": {
+        "do_sample": false,
+        "reasoning_effort": "high",
+        "thinking": {
+          "type": "enabled",
+          "clear_thinking": true
+        },
+        "temperature": 0.0
+      }
+    },
+    "kimi-k3": {
+      "backend": "chat_completions",
+      "model": "kimi-k3",
+      "shots": 1,
+      "max_tokens": 8192,
+      "request_options": {
+        "reasoning_effort": "high"
+      },
+      "assistant_reasoning_content": true
+    },
+    "claude-sonnet-5-5": {
+      "backend": "anthropic_messages",
+      "model": "claude-sonnet-5-5",
+      "shots": 3,
+      "max_tokens": 8192,
+      "request_options": {
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low"
+        }
+      }
+    },
+    "gpt-6-sol": {
+      "backend": "responses",
+      "model": "gpt-6-sol",
+      "shots": 3,
+      "max_tokens": 8192,
+      "request_options": {
+        "reasoning": {
+          "effort": "high"
+        }
+      }
+    },
+    "Qwen/Qwen3.5-2B": {
+      "backend": "local",
+      "model": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "shots": 3,
+      "max_tokens": 8192,
+      "seed": 2026102503,
+      "image_processing": {
+        "min_pixels": 50176,
+        "max_pixels": 401408,
+        "model_max_length": 32768
+      }
+    },
+    "Qwen/Qwen3.5-4B": {
+      "backend": "local",
+      "model": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "shots": 3,
+      "max_tokens": 8192,
+      "seed": 2026102503,
+      "image_processing": {
+        "min_pixels": 50176,
+        "max_pixels": 401408,
+        "model_max_length": 32768
+      }
+    }
+  }
+}

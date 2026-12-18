@@ -1,0 +1,50 @@
+{
+  "default": {},
+  "large-kernel-5": {
+    "lsconv_large_kernel": 5
+  },
+  "large-kernel-9": {
+    "lsconv_large_kernel": 9
+  },
+  "bottleneck-64": {
+    "bottleneck": 64
+  },
+  "bottleneck-256": {
+    "bottleneck": 256
+  },
+  "small-kernel-1": {
+    "lsconv_small_kernel": 1
+  },
+  "small-kernel-5": {
+    "lsconv_small_kernel": 5
+  },
+  "vision-layer-8": {
+    "ds_fgi_levels": [
+      8
+    ]
+  },
+  "vision-layer-16": {
+    "ds_fgi_levels": [
+      16
+    ]
+  },
+  "average-pooling": {
+    "ds_fgi_packing": "avgpool_2x2"
+  },
+  "late-injection": {
+    "ds_fgi_inject_layers": [
+      12,
+      16
+    ]
+  },
+  "injection-3": {
+    "ds_fgi_inject_layers": [
+      2
+    ]
+  },
+  "injection-5": {
+    "ds_fgi_inject_layers": [
+      4
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "hilbert": {
+    "qwen-2b": {
+      "solver_min_pixels": 50176,
+      "solver_max_pixels": 200704,
+      "solver_max_new_tokens": 8192,
+      "solver_batch_size": 16,
+      "seed": 42,
+      "solver_model_id": "Qwen/Qwen3.5-2B",
+      "solver_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "qwen-4b": {
+      "solver_model_id": "Qwen/Qwen3.5-4B",
+      "solver_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "solver_min_pixels": 50176,
+      "solver_max_pixels": 200704,
+      "solver_max_new_tokens": 8192,
+      "solver_batch_size": 12,
+      "seed": 42
+    },
+    "internvl": {
+      "solver_model_id": "OpenGVLab/InternVL3_5-4B-Instruct",
+      "solver_revision": "a3fd3158be4027880d91ccee80ea8089559e0896",
+      "solver_max_new_tokens": 8192,
+      "solver_batch_size": 12,
+      "solver_image_processing": {
+        "image_size": 448,
+        "tiles_per_image": 1,
+        "use_thumbnail": false,
+        "interpolation": "bicubic",
+        "normalization": "imagenet"
+      },
+      "seed": 42
+    },
+    "glm": {
+      "solver_model_id": "zai-org/GLM-4.6V-Flash",
+      "solver_revision": "411bb4d77144a3f03accbf4b780f5acb8b7cde4e",
+      "solver_max_new_tokens": 8192,
+      "solver_batch_size": 2,
+      "solver_image_processing": {
+        "processor": "Glm46VProcessor",
+        "use_fast": false,
+        "min_pixels": 50176,
+        "max_pixels": 200704,
+        "all_original_images": true,
+        "resize": "official_glm_aspect_ratio_and_patch_alignment",
+        "patch_size": 14,
+        "merge_size": 2
+      },
+      "seed": 42
+    },
+    "gemma": {
+      "solver_model_id": "google/gemma-4-E4B-it",
+      "solver_revision": "ee0ef6023621cff504d758262d4e04895a5af4a2",
+      "solver_max_new_tokens": 8192,
+      "solver_batch_size": 12,
+      "solver_image_processing": {
+        "processor": "Gemma4Processor",
+        "max_soft_tokens": 280,
+        "patch_size": 16,
+        "pooling_kernel_size": 3,
+        "resize": "official_native_aspect_ratio_and_patch_alignment",
+        "all_original_images": true
+      },
+      "seed": 42
+    }
+  },
+  "solidgeo": {
+    "qwen-2b": {
+      "solver_min_pixels": 50176,
+      "solver_max_pixels": 200704,
+      "solver_max_new_tokens": 4096,
+      "solver_max_input_tokens": 16384,
+      "solver_batch_size": 16,
+      "seed": 42,
+      "solver_model_id": "Qwen/Qwen3.5-2B",
+      "solver_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "qwen-4b": {
+      "solver_model_id": "Qwen/Qwen3.5-4B",
+      "solver_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "solver_min_pixels": 50176,
+      "solver_max_pixels": 200704,
+      "solver_max_new_tokens": 4096,
+      "solver_max_input_tokens": 16384,
+      "solver_batch_size": 4,
+      "seed": 42
+    },
+    "internvl": {
+      "solver_model_id": "OpenGVLab/InternVL3_5-4B-Instruct",
+      "solver_revision": "a3fd3158be4027880d91ccee80ea8089559e0896",
+      "solver_max_new_tokens": 4096,
+      "solver_max_input_tokens": 16384,
+      "solver_batch_size": 8,
+      "solver_image_processing": {
+        "image_size": 448,
+        "tiles_per_image": 1,
+        "use_thumbnail": false,
+        "interpolation": "bicubic",
+        "normalization": "imagenet"
+      },
+      "seed": 42
+    },
+    "glm": {
+      "solver_model_id": "zai-org/GLM-4.6V-Flash",
+      "solver_revision": "411bb4d77144a3f03accbf4b780f5acb8b7cde4e",
+      "solver_max_new_tokens": 4096,
+      "solver_max_input_tokens": 16384,
+      "solver_batch_size": 2,
+      "solver_image_processing": {
+        "processor": "Glm46VProcessor",
+        "use_fast": false,
+        "min_pixels": 50176,
+        "max_pixels": 200704,
+        "all_original_images": true,
+        "resize": "official_glm_aspect_ratio_and_patch_alignment",
+        "patch_size": 14,
+        "merge_size": 2
+      },
+      "seed": 42
+    },
+    "gemma": {
+      "solver_model_id": "google/gemma-4-E4B-it",
+      "solver_revision": "ee0ef6023621cff504d758262d4e04895a5af4a2",
+      "solver_max_new_tokens": 4096,
+      "solver_max_input_tokens": 16384,
+      "solver_batch_size": 8,
+      "solver_image_processing": {
+        "processor": "Gemma4Processor",
+        "max_soft_tokens": 280,
+        "patch_size": 16,
+        "pooling_kernel_size": 3,
+        "resize": "official_native_aspect_ratio_and_patch_alignment",
+        "all_original_images": true
+      },
+      "seed": 42
+    }
+  }
+}
